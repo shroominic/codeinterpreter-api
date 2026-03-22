@@ -20,6 +20,7 @@ class CodeInterpreterAPISettings(BaseSettings):
     AZURE_API_VERSION: Optional[str] = None
     AZURE_DEPLOYMENT_NAME: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
+    MINIMAX_API_KEY: Optional[str] = None
 
     # LLM Settings
     MODEL: str = "gpt-3.5-turbo"

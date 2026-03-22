@@ -164,6 +164,20 @@ class CodeInterpreterSession:
                 temperature=settings.TEMPERATURE,
                 anthropic_api_key=settings.ANTHROPIC_API_KEY,
             )
+        if settings.MINIMAX_API_KEY:
+            from langchain_openai import ChatOpenAI
+
+            model = settings.MODEL if "minimax" in settings.MODEL.lower() or "MiniMax" in settings.MODEL else "MiniMax-M2.5"
+            temperature = max(0.01, min(settings.TEMPERATURE, 1.0))
+            self.log("Using MiniMax")
+            return ChatOpenAI(
+                model=model,
+                api_key=settings.MINIMAX_API_KEY,  # type: ignore
+                base_url="https://api.minimax.io/v1",
+                timeout=settings.REQUEST_TIMEOUT,
+                temperature=temperature,
+                max_retries=settings.MAX_RETRY,
+            )  # type: ignore
         raise ValueError("Please set the API key for the LLM you want to use.")
 
     def _choose_agent(self) -> BaseSingleActionAgent:

@@ -36,12 +36,21 @@ For deployments, you can use `pip install codeinterpreterapi` instead which does
 
 ## Usage
 
-To configure OpenAI and Azure OpenAI, ensure that you set the appropriate environment variables (or use a .env file):
+To configure your LLM provider, set the appropriate environment variables (or use a .env file).
+
+The API supports **OpenAI**, **Azure OpenAI**, **Anthropic**, and **MiniMax** as LLM providers.
 
 For OpenAI, set the OPENAI_API_KEY environment variable:
 
 ```bash
 export OPENAI_API_KEY=sk-**********
+```
+
+For [MiniMax](https://www.minimax.io/), set the MINIMAX_API_KEY environment variable:
+
+```bash
+export MINIMAX_API_KEY=your-minimax-api-key
+export MODEL=MiniMax-M2.5  # or MiniMax-M2.5-highspeed for faster responses
 ```
 
 ```python
