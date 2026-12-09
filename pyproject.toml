@@ -52,6 +52,7 @@ dev-dependencies = [
 
 [project.optional-dependencies]
 localbox = ["codeboxapi[local_support]"]
+floo = ["floo-sandbox"]
 frontend = ["streamlit"]
 image_support = ["codeboxapi[image_support]"]
 all = ["codeboxapi[all]", "codeinterpreterapi[frontend]"]

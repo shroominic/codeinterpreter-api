@@ -6,7 +6,6 @@ from types import TracebackType
 from typing import Any, Optional, Type
 from uuid import UUID, uuid4
 
-from codeboxapi import CodeBox  # type: ignore
 from codeboxapi.schema import CodeBoxOutput  # type: ignore
 from langchain.agents import (
     AgentExecutor,
@@ -29,6 +28,7 @@ from langchain_core.prompts.chat import MessagesPlaceholder
 from langchain_core.tools import BaseTool, StructuredTool
 from langchain_openai import AzureChatOpenAI, ChatOpenAI
 
+from codeinterpreterapi.backends import create_sandbox, sandbox_from_id
 from codeinterpreterapi.chains import (
     aget_file_modifications,
     aremove_download_link,
@@ -64,7 +64,7 @@ class CodeInterpreterSession:
         **kwargs: Any,
     ) -> None:
         _handle_deprecated_kwargs(kwargs)
-        self.codebox = CodeBox(requirements=settings.CUSTOM_PACKAGES)
+        self.codebox = create_sandbox(requirements=settings.CUSTOM_PACKAGES)
         self.verbose = kwargs.get("verbose", settings.DEBUG)
         self.tools: list[BaseTool] = self._tools(additional_tools)
         self.llm: BaseLanguageModel = llm or self._choose_llm()
@@ -77,7 +77,7 @@ class CodeInterpreterSession:
     @classmethod
     def from_id(cls, session_id: UUID, **kwargs: Any) -> "CodeInterpreterSession":
         session = cls(**kwargs)
-        session.codebox = CodeBox.from_id(session_id)
+        session.codebox = sandbox_from_id(session_id)
         session.agent_executor = session._agent_executor()
         return session
 

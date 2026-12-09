@@ -35,9 +35,16 @@ class CodeInterpreterAPISettings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379"
     POSTGRES_URL: str = "postgresql://postgres:postgres@localhost:5432/postgres"
 
+    # Sandbox backend: "codebox" (default) or "floo"
+    SANDBOX_BACKEND: str = "codebox"
+
     # CodeBox
     CODEBOX_API_KEY: Optional[str] = None
     CUSTOM_PACKAGES: list[str] = []
+
+    # Floo (only used when SANDBOX_BACKEND="floo")
+    FLOO_KEY: Optional[str] = None
+    FLOO_APP_NAME: str = "codeinterpreter-api"
 
     # deprecated
     VERBOSE: bool = DEBUG
